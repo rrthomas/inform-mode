@@ -1412,9 +1412,9 @@ Switches to the interpreter's output buffer if
                               (substring project-file 0 (match-beginning 1))
                             project-file))
          (story-file (concat story-file-base
-                             (if (string-match "-v8" inform-command-options)
-                                 ".z8"
-                               ".z5")))
+                             (cond ((string-match "-v8" inform-command-options) ".z8")
+                                   ((string-match "-v3" inform-command-options) ".z3")
+                                   (t ".z5"))))
          (name "Inform interpreter"))
     (if  (or (symbolp inform-interpreter-command)
              (functionp inform-interpreter-command))
